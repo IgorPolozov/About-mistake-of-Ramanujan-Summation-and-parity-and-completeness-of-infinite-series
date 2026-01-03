@@ -1,0 +1,88 @@
+For compatibility with programs and websites that don't interpret LaTeX (such as GitHub), I've decided to denote sums of infinite series as integer functions: Sum(X).
+For partial sums, respectively, Sum(X, a to b), where X is the name of the series, and a, b are the first and last terms of the summation interval. Sorry for the slight inconvenience.
+
+On the parity and completeness of infinite series. Let an infinite series F be bounded on the right, that is, have a beginning, defined by a sequence of terms ai:
+F = a1, a2, a3 ... ai ...
+Let's denote the term with the infinite index i as Fe (F at infinity), formally meaning that it is the last term of the sequence. Although "last term" sounds strange in relation to an infinite sequence, let's try it and see what we can get out of it. That is, we can write:
+F = a1, a2, a3 ... ai ..., Fe
+For example, for a series Z of integers, we can write:
+Z = -Ze, ..., -zi, ..., -3, -2, -1, 0, 1, 2, 3, ..., zi,..., Ze
+By virtue of the symmetry of this series with respect to zero, we can conclude that the number of terms in Z is odd. Moreover, this follows precisely from its symmetry. That is, for every zi except zero, there exists -zi. This means that the number of terms other than zero is even, and given 0, the total number is odd.
+Let's write a series N of natural numbers:
+N = 1, 2, 3, ..., ni, ..., Ne
+Obviously, for this series, there is no finite index k such that this series is symmetric with respect to nk. First, all terms of the series are equal, and there is no criterion by which one can single out any nk from all ni. Second, for any nk, the series on the left is finite, and the series on the right is infinite.
+This is quite interesting and allows us to draw a number of conclusions. For example, based on the parity of Ne, we can rigorously prove that the sum of the series:
+S = 1, -1, 1..., Se
+is equal to zero. Indeed, the number of terms S is enumerable, that is, there is a one-to-one correspondence mapping si of the set of terms S onto ni of the set of terms N. Consequently, the number of terms S is also even, meaning that Se = -1, and the grouping (si + s_{i + 1}) is also possible, where each term si corresponds to exactly one term s_{i + 1}:
+Sum(s) = (1 - 1) + (1 - 1) + ... + (1 + Se) = 0 + 0 + ... + 0
+
+It should be noted that even if there were an infinite index k such that N is symmetric with respect to nk, then in any case, since Ne can only be even or odd, and therefore Se can be either -1 or 1, Sum(s) can be, respectively, either 0 or 1, but not something in between, like 1/2.
+
+Consider a series in which all terms are 1:
+U = 1, 1, ...
+Let's try adding it to series N, shifting series N relative to series U by one position to the right:
+U + N =
+1, 1, 1, 1, 1, ...
++  1, 2, 3, 3, 4, ...
+= 
+1, 2, 3, 3, 4, ...
+=N
+In the same way, we can obtain: Sum(U) + Sum(N) = Sum(N), which means Sum(U) = 0. But this is incorrect. This is easily proven using a notation that includes Ue and Ne:
+
+U + N =
+1, 1, 1, 1, ..., 1, 1, Ue=1
++  1, 2, 3, 3, 4, ..., Ne-1, Ne
+= 
+1, 2, 3, 3, 4, ..., 5, ..., Ne, Ne
+
+But the maximum number of terms in an infinite sequence is Ne, and we have obtained Ne+1, with the last two terms being identical and equal to Ne. This series violates the original axiomatic assumption about Ne and, therefore, cannot exist.
+Thus, summing infinite sums using notation with infinite terms is more transparent from a formal point of view:
+
+S(U) + S(N) =
+  1 + 1 + 1 + 1 + ..., + Ue=1
++ 1 + 2 + 3 + ..., Ne-1 ??+ Ne
+= 1 + 2 + 3 + 4, ..., + Ne + Ne
+= S(N) + Ne
+
+And this, despite the fact that such an integer infinite expression does not exist, from a formal point of view, looks correct, since Sum(U) = Ne and we get S(U) + S(N) = S(U) + S(N)
+and there is nothing magical about it.
+
+This happens because the sets U and N have the same number of terms. Therefore, due to shifted summation, the set U+N has an extra term on the right. When written without infinite terms, this fact is hidden behind the superficial similarity of U+N and N in notation without taking into account the expressions Ue and Ne, which force us to maintain the correspondence between the numbers of terms in the sequences U and N. This example demonstrates that operations cannot be performed on an enumerated set if they change the total number of terms: Ne.
+Unfortunately, the operation of summation with offset is often used.
+In particular, Ramayana's famous proof of Sum(s) = 1/2 is based on this very trick:
+
+Sum(S) = 1 - 1 + 1 ...
+1 - Sum(S) = 1 - 1 + 1 - 1 ... = Sum(S)
+2Sum(S) = 1
+S=1/2
+The error lies in the statement:
+1 - Sum(S) = 1 - 1 + 1 - 1 ... = Sum(S)
+Let's write the sum explicitly using Se = 1:
+Sum(S) = 1 - 1 + 1 ...+ Se-1 - Se
+then:
+
+1 - Sum(S) = 1 - (1 - 1 ... + Se-1 - Se) = 1 - 1 + 1 ...- Se-1 + (Se = 1)
+Sum(S) = 1 - 1 = 0
+So, there's no miracle here either.
+In fact, the infinite term Ne showed that a series containing Ne terms cannot be forced to contain more terms than Ne. Infinity can be arbitrarily complete, but not more complete than it can afford.
+So, the concepts of the infinite term and parity turned out to be interesting. Let's see if we can extract any further benefit from them.
+Let's return to the sum of the natural numbers:
+Sum(N) = 1 + 2 + 3 + ... + Ne
+Formally, this sum can be expressed as the sum of an arithmetic progression:
+Sum(N) = (1 + Ne) Ne/2
+We will prove that with the correct application of shifted summation, we obtain the same expression. Let's add Ne terms to the sum Sum(U)—sums Sum(U, 1 to k), where k = Ne - n, where n is the number of the term:
+
+Sum(N) = 
+  1 + 1 + 1 + 1 + ... + 1 + 1 (Ne units)
++ 1 + 1 + 1 + ... + 1 + 1 (Ne - 1 units)
++ 1 + 1 + ... + 1 + 1 (Ne - 2 units)
++ ...
++ 1 + ... + 1 (Ne - k units)
++ ...
++ 1 + 1 (2 units)
++ 1 (1 unit)
+
+The units lie on the sides of an infinite right triangle, where Ne units are located on both legs and the hypotenuse. Obviously, the square of a pair of such triangles contains Ne^2 units. Since the hypotenuse also contains G = Ne, X = (Ne^2 - Ne)/2 units are symmetrically located on each side of it. Considering that Sum(N) = X + G = Ne^2/2 - Ne/2 + Ne
+= Ne^2/2 + Ne/2 = Ne(Ne+1)/2
+which is what was required to be proven. That is, the concept of an infinite term in a series, combined with the requirement to take the number of terms into account when summing shifted infinite series, allows us to obtain correct expressions. However, summing Ne terms - Sum(U), we would obtain Sum(N) = NeSum(U) = Ne^2, which does not correspond to the sum of a geometric progression and yields almost twice the result.
+It should be noted that an infinite term is not a number, but a limiting, restrictive expression. For example, Sum(N) cannot be a natural number, since it, being equal to Ne(Ne+1)/2, is much greater than Ne. Nevertheless, such expressions can be compared and used to obtain correct results for summing infinite series. Moreover, by analogy with judgments about continuous continua, we can say that the discrete infinity Sum(N) is (Ne+1)/2 times more powerful than Ne, and 2Sum(N) is 2 times more powerful than Ne. If anyone finds these statements questionable, please let me know. Arguments are welcome.
